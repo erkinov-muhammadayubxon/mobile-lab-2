@@ -1,0 +1,61 @@
+Main Function
+2) Main function is used to start the program. In java you can't have function outside of classes. In order to access main function without creating object of some class, main function is made static.
+3) In c++, main function should return int(its exit status). Even though new compilers can read void main function, some old ones will give error. 
+c++ main function gets two parameters: count of arguments and arguments themselves. Java only gets arguments.
+Java main function should be made public to be available to run the program.
+4) Returned integers is exit status of the program. To return non-zero exit status in Java, you should call System.exit(int status) function.
+
+Variables
+2) Primitive types store their actual values directly in a specific memory location, while pointers and objects store a memory address that points to the location of the actual data, which is stored elsewhere.
+3) Scope defines the region of a program where a variable can be accessed. A local scope means a variable is only accessible within the function or method where it's declared, whereas a class-level/static scope means a variable can be accessed by all methods within the class.
+4) A statically-typed language like checks data types at compile time, requiring you to declare a variable's type explicitly before it can be used. Dynamically-typed languages check types at runtime.
+
+Control Flow
+2) A while loop checks its condition before executing its code block, so the block might never run. A do-while loop runs its code block at least once before checking the condition. You'd choose a do-while loop when you need to guarantee that the loop body executes at least once.
+3) A switch statement is more efficient way to handle multiple if-else conditions based on a single variable's value. The case labels gives the values to match, break statements are used to exit the switch, and default will be executed when none of the cases match.
+4) In AND expression, if the first condition is false, the second condition is not checked. In OR expression, if the first condition is true, the second condition is not checked. This can be useful for preventing an error like NullPointerException by first checking if an object is not null.
+
+Functions/Methods
+2) In C++, you can pass arguments by value, by pointer, or by reference. In Java, for primitive types, you can pass by value or by reference, while for objects, the reference (memory address) to the object is copied, but not the object itself. There's no pointers in java.
+3) Function overloading allows multiple functions in the same scope to have the same name, but the number or type of parameters must differ. The return type alone is not enough to distinguish overloaded functions.
+4) Recursion is a programming technique where a function calls itself to solve a problem. The base case is a condition that stops the recursion from continuing infinitely and is essential because it provides a clear exit point for the function, preventing an infinite execution.
+
+Comments
+2) Comments are important for code maintainability because they help other developers and your future self understand the code design. 
+3) Documentation comment systems like Javadoc and Doxygen are used to generate documentation from source code comments. 
+4) The philosophy "Good code is self-documenting" says that code should be so clear through meaningful variable names and simple structure that comments are often unnecessary. However, comments are still necessary to explain why a certain decision was made. 
+
+Classes
+2) A class is a template for creating objects, defining their properties and behaviors. An object is a specific instance of a class, a real entity created from that template that occupies memory and has its own unique state.
+3) Access specifiers control the visibility of class variables, methods, and inner classes. Public members can be accessed from anywhere. Private members can only be accessed from within the same class. Protected members can be accessed within the same class and by any of its subclasses.
+4) A constructor is a special method used to create a new object. A default constructor is a constructor that takes no arguments. It's automatically provided by the compiler if you don't define any other constructors in your class.
+
+Enums
+2) The main advantages of using enums instead of string or integer constants are improved readability. With enums, you are working with meaningful names instead of "magic numbers" or strings, making the code easier to understand. If you need to add or remove an option, you only change the enum definition rather than searching for and updating every value.
+3) Enums improve type safety by restricting a variable to a predefined, finite set of values, preventing invalid values from being assigned. This compile-time check reduces runtime errors. They also make the code self-documenting because the enum names themselves provide context and meaning.
+4) Enums in Java are far more powerful and are essentially classes. They can have constructors, methods, and fields, allowing for more complex behavior and data association. They are also type-safe by default, meaning you cannot accidentally assign an integer value to an enum variable. In contrast, in C++ are more like named integer constants and can be implicitly converted to integers, which sacrifices type safety.
+
+Inheritance
+2) "is-a" relationship is based on inheritance, meaning a subclass is a specialized version of its superclass."has-a" relationship means one class contains an object of another class as a member, indicating that it "has" or "contains" that object.
+3) Method overriding is when a subclass provides a specific implementation for a method that is already defined in its parent class. In C++, the virtual keyword is used in the parent class, and the override keyword in the child class. In Java, the @Override annotation is optional but recommended.
+4) The "Diamond Problem" occurs with multiple inheritance when a class inherits from two classes that both share a common ancestor, leading to ambiguity in which inherited method to use. C++ solves this with virtual inheritance, which ensures only a single shared instance of the base class is created. Java avoids this problem entirely by not allowing multiple inheritance of classes, instead achieving similar functionality through interfaces.
+
+Mixins
+2) The goal of mixins or interfaces with default methods is to reuse code by allowing classes or inherit specific, reusable functionalities without being part of a inheritance hierarchy. They achieve this by letting a class inherit a behavior from multiple sources without "is-a" relationship and avoiding the limitations of single inheritance.
+3) Java's default methods in interfaces can achieve a similar outcome to the mixin pattern by implementation of a method directly in the interface itself. Any class that implements the interface automatically gets the default method's functionality.
+4) Using inheritance creates a looser relationship by allowing a class to delegate functionality to another object, which promotes flexibility and is generally preferred. Mixin-like patterns offer a middle ground, allowing a class to acquire specific behaviors from multiple sources, which is great for code reuse but can sometimes make a class's behavior less clear to follow.
+
+Polymorphism
+2) Compile-time polymorphism is resolved by the compiler at compile-time. For example: method overloading. Runtime polymorphism is resolved at runtime through method overriding.
+3) An abstract class can have both defined and abstract methods, while an interface contains only abstract methods (yes, you can also use default). You can use an abstract class for a family of related classes that share common behavior and an interface to define a contract for unrelated classes.
+4) Interfaces and abstract classes achieve polymorphism by providing a common type definition and behavior to unrelated classes. The specific implementation of the methods is decided at runtime, allowing objects of different classes to be treated as a common type.
+
+Async Operations
+2) Asynchronous programming aims to solve the problem of I/O blocking. It prevents an application from freezing while waiting for a slow operation like a network request to complete.
+3) Concurrent execution is about handling multiple tasks at the same time by interleaving their execution on a single core. Parallel execution is when multiple tasks are truly running at the exact same time, each on its own separate core.
+4) A Future or Promise is a placeholder for a result that will be available later from an asynchronous operation. It allows you to check for completion, retrieve the result, or handle errors without blocking the main thread.
+
+Exceptions
+2) The try block contains code that might throw an exception, catch handles the exception if one occurs, and finally runs regardless of whether an exception was thrown or not, for cleanup. C++ uses RAII to achieve this finally behavior; it ties resource cleanup to an object's destructor, which is always called when the object goes out of scope.
+3) Checked exceptions are a feature of Java where the compiler forces you to handle them (or declare them). Unchecked exceptions (like NullPointerException) are not. C++ does not have this distinction in its type system; it's a Java-specific concept.
+4) Exceptions separate error-handling code from normal program flow, making the main logic cleaner and more readable. A potential disadvantage is that they can add performance overhead and make the program's control flow harder to trace.
